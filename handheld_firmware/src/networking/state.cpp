@@ -73,8 +73,7 @@ void processConnection() {
         return;
     }
 
-    if (WiFi.status() == WL_CONNECT_FAILED ||
-        millis() - connectionStartedAt >= PROVISIONING_SETTINGS.wifiConnectTimeoutMs) {
+    if (millis() - connectionStartedAt >= PROVISIONING_SETTINGS.wifiConnectTimeoutMs) {
         Serial.println("Connection attempt timed out");
         startNextCredentialOrProvisioning();
     }
