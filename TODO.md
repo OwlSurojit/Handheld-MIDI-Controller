@@ -35,6 +35,7 @@
     - [ ] make library
     - [ ] implement where desired
   - [ ] include magnetometer again (Quat9) -> nope cursed
+  - [ ] Toggle for switching feedback on/off
 
 # BUGS
 - [ ] Every now and again there is a massive random spike in accel or gyro data --> maybe we will need to bring back some kind of filter...

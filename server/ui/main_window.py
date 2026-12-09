@@ -245,11 +245,24 @@ class MainWindow(QMainWindow):
         )
         wizard.exec_()
 
+def _configure_qt_platform() -> None:
+    if (
+        sys.platform.startswith("linux")
+        and getattr(sys, "frozen", False)
+        and os.environ.get("XDG_SESSION_TYPE", "").lower() == "wayland"
+        and os.environ.get("WAYLAND_DISPLAY")
+        and "QT_QPA_PLATFORM" not in os.environ
+    ):
+        os.environ["QT_QPA_PLATFORM"] = "wayland"
+
+
 def launch_ui(
     midi_mapper: MidiMapper,
     provisioning_service: ProvisioningService | None = None,
     communication_thread: CommunicationThread | None = None,
 ):
+    _configure_qt_platform()
+
     aa_enable_high_dpi = getattr(Qt, "AA_EnableHighDpiScaling", None)
     if aa_enable_high_dpi is not None:
         QApplication.setAttribute(aa_enable_high_dpi, True)
