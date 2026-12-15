@@ -56,7 +56,8 @@ scripts/release/package_appimage.sh
 
 ## Runtime dependency notes
 
-- Linux Wi-Fi provisioning requires `nmcli` (NetworkManager).
+- Linux Wi-Fi provisioning requires `nmcli` (NetworkManager). Controller scans explicitly request fresh access-point results, and AP connection activation is allowed up to 30 seconds.
+- Provisioning diagnostics are written to `~/.config/HandheldMIDIController/provisioning.log` (or `$XDG_CONFIG_HOME/HandheldMIDIController/provisioning.log`) with rotation. Logs include scan counts, connection timings, packet-send outcomes, and acknowledgements; Wi-Fi passwords are never logged.
 - Frozen Linux builds select Qt's Wayland platform plugin when running in a Wayland session unless `QT_QPA_PLATFORM` is explicitly set. This avoids Qt's default XCB path on GNOME Wayland, which can crash on keyboard input in some environments.
 - Windows virtual MIDI loopback still requires a loopback endpoint provider. The app now falls back to the first available MIDI out port if the preferred name is unavailable.
 

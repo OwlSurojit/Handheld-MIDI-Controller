@@ -7,6 +7,7 @@ COMMAND_TIMEOUT = 8
 def _run(
     *cmd: str,
     env: Mapping[str, str] | None = None,
+    timeout_sec: float = COMMAND_TIMEOUT,
 ) -> str:
     try:
         completed = subprocess.run(
@@ -14,7 +15,7 @@ def _run(
             capture_output=True,
             text=True,
             check=False,
-            timeout=COMMAND_TIMEOUT,
+            timeout=timeout_sec,
             env=env,
         )
         return completed.stdout or ""
@@ -22,14 +23,18 @@ def _run(
         return ""
 
 
-def _ok(*cmd: str, env: Mapping[str, str] | None = None) -> bool:
+def _ok(
+    *cmd: str,
+    env: Mapping[str, str] | None = None,
+    timeout_sec: float = COMMAND_TIMEOUT,
+) -> bool:
     try:
         completed = subprocess.run(
             cmd,
             capture_output=True,
             text=True,
             check=False,
-            timeout=COMMAND_TIMEOUT,
+            timeout=timeout_sec,
             env=env,
         )
         return completed.returncode == 0

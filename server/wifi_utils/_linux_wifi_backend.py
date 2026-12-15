@@ -30,7 +30,21 @@ class _LinuxWiFiBackend(_WiFiBackendInterface):
         return ""
 
     def scan_ssids(self) -> set[str]:
-        output = _run("nmcli", "-t", "-f", "SSID", "dev", "wifi", env=_nmcli_environment())
+        output = _run(
+            "nmcli",
+            "-t",
+            "--escape",
+            "no",
+            "-f",
+            "SSID",
+            "dev",
+            "wifi",
+            "list",
+            "--rescan",
+            "yes",
+            env=_nmcli_environment(),
+            timeout_sec=20,
+        )
         return {line.strip() for line in output.splitlines() if line.strip()}
 
     def disconnect(self) -> bool:
@@ -41,8 +55,30 @@ class _LinuxWiFiBackend(_WiFiBackendInterface):
 
     def connect(self, ssid: str, password: str | None = None) -> bool:
         if password:
-            return _ok("nmcli", "d", "wifi", "connect", ssid, "password", password, env=_nmcli_environment())
-        return _ok("nmcli", "d", "wifi", "connect", ssid, env=_nmcli_environment())
+            return _ok(
+                "nmcli",
+                "--wait",
+                "30",
+                "d",
+                "wifi",
+                "connect",
+                ssid,
+                "password",
+                password,
+                env=_nmcli_environment(),
+                timeout_sec=35,
+            )
+        return _ok(
+            "nmcli",
+            "--wait",
+            "30",
+            "d",
+            "wifi",
+            "connect",
+            ssid,
+            env=_nmcli_environment(),
+            timeout_sec=35,
+        )
 
     def delete_temp_profiles(self) -> bool:
         return True
